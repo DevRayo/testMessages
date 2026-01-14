@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autorizando TikTok Business...</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+          sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      .container {
+        text-align: center;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      }
+      .spinner {
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top: 4px solid white;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      h1 {
+        margin-bottom: 10px;
+      }
+      p {
+        opacity: 0.9;
+        margin: 10px 0;
+      }
+      .url {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 10px;
+        border-radius: 8px;
+        word-break: break-all;
+        font-size: 12px;
+        margin-top: 20px;
+      }
+      a {
+        color: white;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="spinner"></div>
+      <h1>🚀 Redirigiendo a TikTok Business...</h1>
+      <p>Serás redirigido automáticamente en <span id="countdown">3</span> segundos</p>
+      <p>Si no eres redirigido, <a href="#" id="manual-link">haz clic aquí</a></p>
+      <div class="url" id="auth-url">Generando URL...</div>
+    </div>
+
+    <script>
+      // Obtener la URL de autorización desde el backend
+      fetch('http://localhost:3000/api/tiktok/auth', { redirect: 'manual' })
+        .then((response) => {
+          // El servidor responde con 302 y Location header
+          const location = response.headers.get('Location') || response.url;
+
+          if (location) {
+            document.getElementById('auth-url').textContent = location;
+            document.getElementById('manual-link').href = location;
+
+            // Countdown
+            let count = 3;
+            const countdown = setInterval(() => {
+              count--;
+              document.getElementById('countdown').textContent = count;
+              if (count <= 0) {
+                clearInterval(countdown);
+                window.location.href = location;
+              }
+            }, 1000);
+          }
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+          document.querySelector('.container').innerHTML = `
+                    <h1>❌ Error</h1>
+                    <p>No se pudo obtener la URL de autorización</p>
+                    <p>Asegúrate de que el servidor esté corriendo en http://localhost:3000</p>
+                `;
+        });
+    </script>
+  </body>
+</html>
