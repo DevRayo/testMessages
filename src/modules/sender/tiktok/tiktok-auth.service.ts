@@ -91,7 +91,7 @@ export class TikTokAuthService {
         }),
       );
 
-      //!------------------------------------------------------------------
+      //!------------------------------------------------------------------     
       /*
       if (authCode === 'success') {
         const testResponse = {
@@ -113,7 +113,7 @@ export class TikTokAuthService {
 
         return testResponse;
       }
-        */
+      */
       //!------------------------------------------------------------------
       if (response.data.code !== undefined && response.data.code !== 0) {
         const errorMsg = response.data.message || 'Unknown error';
@@ -190,8 +190,8 @@ export class TikTokAuthService {
     }
   }
 
-  /**
-   * Validates webhook verification token
+  /**n
+   * Validates webhook verification toke
    */
   validateVerifyToken(token: string): boolean {
     if (!this.webhookVerifyToken) {
